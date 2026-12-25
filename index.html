@@ -116,6 +116,7 @@
 (function(){
 var D=window.JY, C=D.c, E=D.e, F=D.fam;
 var cv=document.getElementById('cv'), g=cv.getContext('2d'), stage=document.getElementById('stage'), tip=document.getElementById('tip');
+var SEE={'果蝇全脑连接组':['guoying.html','到果蝇全脑那一页，亲手点一次火'],'霍奇金-赫胥黎方程':['dianji.html','到电极下那一页，自己解一遍这组方程'],'方位细胞':['dianji.html','到电极下那一页，拿一道边去找它'],'中心与周边':['dianji.html','到电极下那一页，拿光点去照它'],'网格细胞':['dianji.html','到电极下那一页，在屋里走一走'],'多巴胺报的是意外':['dianji.html','到电极下那一页，练二十次看它挪位置'],'时间差分学习':['dianji.html','到电极下那一页，看它和多巴胺对上'],'布罗德曼分区':['piceng.html','到人脑皮层那一页，看四十二张图'],'默认网络':['piceng.html','到人脑皮层那一页，看它和别的图像不像'],'抑郁症的脑图没有那么准':['piceng.html','到人脑皮层那一页，看旋转检验'],'连接组':['guoying.html','到果蝇全脑那一页'],'一立方毫米':['guoying.html','到果蝇全脑那一页，看一个全脑连接组能做什么'],'八百六十亿':['shu.html','到数那一页']};
 var COL=['#d8a657','#6fb3c8','#d4718a','#8ab87a','#a98bd0','#e08b4f','#5f9ea8','#c9a0c0','#9fb55e','#cf7f6a','#7f9fd0','#b9a06a'];
 var CT=D.cont, CLV=D.lv;
 var inc=C.map(function(){return true}), famOn=F.map(function(){return true}), sel=-1, hov=-1, yr=2025, qs='';
@@ -250,7 +251,8 @@ function show(i){
     '<p style="margin:0">'+c[10]+'</p>'+
     '<div class="meta"><b>谁</b> '+c[2]+' · <b>何时</b> '+c[3]+
     ' · <b>多久</b> '+fmtT(tm)+' · <b>多大</b> '+fmtS(sp)+'</div>'+
-    links(pars[i],'从谁来')+links(kids[i],'又长出');
+    links(pars[i],'从谁来')+links(kids[i],'又长出')+
+    (SEE[c[0]]?'<div class="lin" style="margin-top:10px"><a href="'+SEE[c[0]][0]+'" style="color:var(--gold2)">→ '+SEE[c[0]][1]+'</a></div>':'');
   Array.prototype.forEach.call(el.querySelectorAll('a[data-i]'),function(a){
     a.onclick=function(){ var j=+a.dataset.i; if(C[j][3]>yr){yr=C[j][3];document.getElementById('yr').value=yr;document.getElementById('yrv').textContent=yr;} show(j); }; });
   draw();

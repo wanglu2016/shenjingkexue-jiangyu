@@ -206,6 +206,9 @@ function hidpi(c){var d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth||
        g.beginPath(); g.arc(bx+F[i][0]*bw,by+F[i][1]*bw,2.6,0,6.3); g.fill(); } g.globalAlpha=1; });
    g.fillStyle='rgba(150,165,190,.8)'; g.font='12px '+FS; g.textAlign='left';
    g.fillText('一间 1 米见方的屋子',bx,by-7);
+   if(path.length<6){ g.fillStyle='rgba(130,146,170,.6)'; g.font='13px '+FS; g.textAlign='center';
+     g.fillText('在这里面移动鼠标或手指，',bx+bw/2,by+bw/2-10);
+     g.fillText('老鼠就走起来了',bx+bw/2,by+bw/2+14); }
    // 右边三张率图
    var px=bx+bw+22, pw=(W-px-16)/3-10;
    for(var k=0;k<3;k++){ var ox=px+k*(pw+10);
@@ -314,6 +317,6 @@ function hidpi(c){var d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth||
  E('tdGo50').onclick=function(){for(var i=0;i<50;i++)run(true)};
  E('tdSkip').onclick=function(){run(false)};
  E('tdReset').onclick=function(){V=new Float32Array(NS);delta=new Float32Array(NS);trial=0;skipped=false;draw();};
- window.addEventListener('resize',draw); draw();
+ window.addEventListener('resize',draw); run(true);
 })();
 })();
