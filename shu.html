@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数 · 神经科学疆域图</title>
+<meta name="description" content="五件从数据里算出来的事：神经科学的重心一百年来怎么移动、果蝇脑里从眼睛到肌肉只要三四步、抑制占四成突触、人脑皮层上其实只有一条大梯度。图和数字全部由仓库里的脚本算出。">
+<meta property="og:title" content="数：从数据里算出来的五件事">
+<meta property="og:image" content="https://wanglu2016.github.io/shenjingkexue-jiangyu/assets/preview.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.sec{margin:44px 0 0;border-top:1px solid var(--line);padding-top:28px}
+.sec h2{margin-top:0}
+.big{font-family:"Noto Serif SC",serif;font-size:46px;color:var(--gold2);line-height:1.1;margin:6px 0 2px}
+.big small{font-size:17px;color:var(--dim);font-family:"Noto Sans SC",sans-serif;margin-left:8px}
+.cv{background:#070a10;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0 8px}
+.cv canvas{width:100%;display:block}
+.two{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.cap{font-size:12.5px;color:var(--dim2);line-height:1.7}
+</style>
+</head>
+<body>
+<script src="assets/nav.js"></script>
+<div class="wrap">
+<header class="pg">
+  <div class="kicker">Numbers, computed here</div>
+  <h1>数</h1>
+  <p class="lead">这一页上的每个数字和每张图，都是仓库里的脚本从原始数据算出来的，不是抄来的。算法在 <a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/blob/main/tools/shu.py">tools/shu.py</a> 里，几十行，可以自己跑一遍。</p>
+</header>
+
+<section class="sec">
+<h2>一、神经科学的重心，一百年里下沉又浮起</h2>
+<p>把<a href="index.html">疆域图</a>上四百零二个发现按年代分组，每十年算一次重心（按分量加权）。线从十九世纪初走到今天。</p>
+<div class="cv"><canvas id="c1" width="1000" height="520"></canvas></div>
+<p class="cap">横轴是这件事发生要多久，纵轴是它有多大。线上每一点是一个年代的重心，圈的大小是那十年发现的个数。</p>
+<p>一八〇〇年前后，重心在“一块脑区”和“一根柱”之间：割断神经看反射，电一下皮层看狗抬爪。<mark>此后九十年一路往下沉</mark>——黑染法、神经元学说、突触这个词——到一八九〇年代，重心已经落在一个细胞上下。</p>
+<p>二十世纪初它又浮起来一截（脑电波、体感小人、条件反射这些整脑的事），一九三〇年代以后再次下沉，<mark>一九八〇年前后到达最低点</mark>：那是膜片钳、克隆通道、分子生物学的年代。一九九〇年以后，它停住了，并略微回升——连接组、全脑成像、几万人的荟萃分析，把问题又推回到整个脑子。这条线是用我定的量级和分量算的，换一个人来定，曲线会不一样，但两次下沉的形状不容易改掉。</p>
+</section>
+
+<section class="sec">
+<h2>二、果蝇脑里，从眼睛到肌肉只有三四步</h2>
+<div class="two">
+<div>
+<p>拿 <a href="guoying.html">FlyWire</a> 的接线图（突触数 3 个以上的连接），从 110 个运动神经元出发倒着走，算每个神经元到肌肉最少要几步。</p>
+<div class="cv"><canvas id="c2" width="1000" height="360"></canvas></div>
+<p class="cap">横轴：到运动神经元的最短步数。蓝柱是全脑所有神经元，金柱是感觉神经元。</p>
+</div>
+<div>
+<div class="big" id="n2a">—<small>步（中位）</small></div>
+<p class="cap" id="n2b"></p>
+<p class="cap" style="margin-top:14px">这不是说信号真的只走三步。真实的回路有反馈、有绕路、有同一步上成千个细胞一起算。这个数说的是“最短可能有多短”——它比大多数人想的小得多。</p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>三、一只果蝇脑里的几个大人物</h2>
+<div class="two">
+<div>
+<p>绝大多数神经元只接几十个伙伴。可是有那么几个，一个细胞就接上几千个。</p>
+<div class="cv"><canvas id="c3" width="1000" height="340"></canvas></div>
+<p class="cap">横轴是一个神经元连上多少个别的神经元（进加出，每格翻一倍），纵轴是有多少个这样的神经元。</p>
+</div>
+<div>
+<div class="big" id="n3a">—<small>平均连上多少个</small></div>
+<table id="t3" style="margin-top:12px"></table>
+<p class="cap" style="margin-top:10px">CT1 是视叶里的一个巨大细胞，一边一个，每个接上七千多个神经元；APL 是蘑菇体里唯一的那个大抑制细胞。这些“一个顶一万个”的细胞，在脊椎动物脑里很少见。</p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>四、四成的突触是来踩刹车的</h2>
+<div class="two">
+<div>
+<p>按每个神经元的主要递质，把四百九十万条连接上的突触分一分。</p>
+<div class="cv"><canvas id="c4" width="1000" height="230"></canvas></div>
+<p class="cap">按突触数目算，不是按连接条数。</p>
+</div>
+<div>
+<div class="big" id="n4a">—<small>是抑制性的</small></div>
+<p class="cap" id="n4b"></p>
+<p class="cap" style="margin-top:14px">果蝇和我们不一样：它的主要兴奋性递质是乙酰胆碱，而谷氨酸在它脑里多半是抑制性的（走的是一种氯离子通道）。在我们这里，谷氨酸是兴奋，乙酰胆碱管的是别的事。</p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>五、人脑皮层上，其实只有一条大梯度</h2>
+<div class="two">
+<div>
+<p>把<a href="piceng.html">皮层页</a>上四十二张图放在一起做主成分分析。</p>
+<div class="cv"><canvas id="c5" width="1000" height="330"></canvas></div>
+<p class="cap">每根柱是一个主成分解释了多少比例的差异。</p>
+</div>
+<div>
+<div class="big" id="n5a">—<small>第一主成分占的比例</small></div>
+<p class="cap" id="n5b"></p>
+<p class="cap" style="margin-top:14px">这就是为什么旋转检验非做不可。四十二张图两两配对共 861 对：<span id="n5c"></span></p>
+</div>
+</div>
+<p style="margin-top:18px">髓鞘、细胞层次、基因表达、十九种受体、十二种病——这些量来自完全不同的实验，可是把它们摊在皮层上，<mark>近三成的差异可以用同一条轴解释</mark>：一头是管看、听、动的地方，一头是管回忆、打算和“我”的地方。看见两张皮层图很像，多半先是又看见了这条轴，而不是看见了什么新东西。</p>
+</section>
+
+<div class="note">这几个数都带着前提。“三四步”只算了突触数 3 个以上的连接，门槛调低一点，步数还会再少一点；“四成抑制”用的是 FlyWire 自己的递质预测，那是机器从电镜图上猜的，单个细胞可能猜错；“近三成”只对我挑的这四十二张图成立，换一批图，比例会变。<a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/blob/main/tools/shu.py">脚本</a>和<a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/tree/main/data">数据</a>都在，可以自己改一改再算。</div>
+</div>
+
+<footer><div class="wrap"><p>见<a href="guanyu.html">关于</a>页的数据出处与许可。</p></div></footer>
+<script src="assets/d-shu.js"></script>
+<script src="assets/shu.js"></script>
+</body>
+</html>

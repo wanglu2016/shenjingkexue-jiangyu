@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>果蝇全脑 · 神经科学疆域图</title>
+<meta name="description" content="一只果蝇的整个脑子：139,255 个神经元、490 万条连接，全部载进你的浏览器，在你的机器上现场点火。给它尝一口糖，看伸出口器的那根运动神经元响不响。">
+<meta property="og:title" content="果蝇全脑：在你的浏览器里点火">
+<meta property="og:description" content="13 万 9 千个神经元的真实接线图，现场模拟。尝糖、看见东西撞过来、触角被碰，看它做什么。">
+<meta property="og:image" content="https://wanglu2016.github.io/shenjingkexue-jiangyu/assets/preview-guoying.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.lay{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}
+#brain{position:relative;background:#05070b;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#gl{width:100%;display:block;cursor:grab}
+#gl.drag{cursor:grabbing}
+#hud{position:absolute;left:12px;top:10px;font-size:12px;color:var(--dim);pointer-events:none;
+  text-shadow:0 1px 3px #000;line-height:1.75}
+#hud b{color:var(--gold2);font-weight:500;font-variant-numeric:tabular-nums}
+#clock{position:absolute;right:12px;top:10px;font-size:13px;color:var(--gold2);
+  font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(5,7,11,.9);text-align:center;padding:20px;gap:12px}
+#bar2{width:min(330px,80%);height:3px;background:var(--line2);border-radius:2px;overflow:hidden}
+#bar2 i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.grp{margin-bottom:18px}
+.grp>label{display:block;font-size:12px;color:var(--dim2);letter-spacing:.1em;margin-bottom:7px}
+.stims{display:flex;flex-wrap:wrap;gap:6px}
+.stims button{background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:5px 10px;
+  color:var(--dim);cursor:pointer;font:inherit;font-size:13.5px}
+.stims button:hover{color:var(--ink);border-color:var(--line2)}
+.stims button.on{background:var(--gold);color:#1a1205;border-color:var(--gold);font-weight:500}
+#say{font-size:13.5px;color:var(--dim);line-height:1.7;margin-top:9px;min-height:3em}
+#out td:first-child{font-variant-numeric:tabular-nums}
+#out .hz{color:var(--gold2);font-variant-numeric:tabular-nums;text-align:right}
+#out .was{color:var(--dim2);font-size:12px;text-align:right}
+#out tr.big .hz{color:#ffd98a;font-weight:600}
+.sil{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:1px}
+.sil span{background:rgba(212,113,138,.16);border:1px solid rgba(212,113,138,.4);color:#eab3c0;
+  border-radius:20px;padding:2px 9px;font-size:12.5px;cursor:pointer}
+.sil span:hover{background:rgba(212,113,138,.3)}
+.sil span::after{content:" ×";opacity:.65}
+table.tt td{padding:5px 8px;font-size:13px}
+table.tt tr{cursor:pointer}
+table.tt tr:hover td{background:rgba(216,166,87,.07)}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim2);margin-top:8px}
+.lgd i{display:inline-block;width:26px;height:7px;border-radius:2px;vertical-align:middle;margin-right:5px}
+</style>
+</head>
+<body>
+<script src="assets/nav.js"></script>
+<div class="wrap wide">
+<header class="pg">
+  <div class="kicker">Whole-brain simulation · FlyWire</div>
+  <h1>果蝇全脑</h1>
+  <p class="lead">一只雌果蝇，脑子只有一粒盐那么大。2024 年，几千人花了好几年，把它的每一个神经元和每一个突触都描了出来：139,255 个细胞、5,450 万个突触。这里把其中 138,639 个细胞、490 万条连接载进你的浏览器，在你自己的机器上点火——不是播放录好的动画，是现算。</p>
+</header>
+
+<div class="lay">
+<div>
+  <div class="grp">
+    <label>给它什么</label>
+    <div class="stims" id="stims"></div>
+    <div id="say"></div>
+  </div>
+  <div class="grp">
+    <label>刺激强度 <span id="rv" style="color:var(--gold2)">60</span> Hz</label>
+    <input type="range" id="rate" min="5" max="200" step="5" value="60" style="width:100%">
+    <label style="margin-top:12px">脑内时长 <span id="tv" style="color:var(--gold2)">1000</span> 毫秒</label>
+    <input type="range" id="dur" min="200" max="1500" step="100" value="1000" style="width:100%">
+    <label style="margin-top:12px">一个突触值多少毫伏 <span id="wv" style="color:var(--gold2)">0.275</span></label>
+    <input type="range" id="ws" min="100" max="450" step="5" value="275" style="width:100%">
+    <p class="tiny muted" style="margin:4px 0 0">这是整个模型唯一的自由参数。原作者定在 0.275 毫伏。把它调小，脑子就安静；调大，一点风吹草动就烧成一片。</p>
+  </div>
+  <div class="grp">
+    <label>静默这些细胞（点下面表里的类型加进来）</label>
+    <div class="sil" id="sil"></div>
+    <p class="tiny muted" id="silno" style="margin:7px 0 0">还没静默任何细胞。</p>
+  </div>
+  <button class="btn main" id="go" style="width:100%;padding:10px" disabled>先载入接线</button>
+  <p class="tiny muted" style="margin:9px 0 0" id="stat">　</p>
+  <p class="tiny muted" style="margin:7px 0 0">同一组设置每次结果略有不同：给感觉神经元的脉冲是随机的。</p>
+</div>
+
+<div>
+  <div id="brain">
+    <canvas id="gl"></canvas>
+    <div id="hud"></div><div id="clock"></div>
+    <div id="load">
+      <p class="small muted" style="margin:0;max-width:34em">这只脑子的接线有 <b style="color:var(--gold2)">10.8 MB</b>（490 万条，突触数 3 个以上的全都在内）。载进来以后，点火全在你的机器上算，不再联网。</p>
+      <button class="btn main" id="dl" style="padding:9px 20px">载入接线</button>
+      <div id="bar2"><i></i></div>
+      <p class="tiny muted" id="dlmsg" style="margin:0">　</p>
+    </div>
+  </div>
+  <div class="lgd">
+    <span><i style="background:linear-gradient(90deg,#1b2433,#2b3d57)"></i>没响</span>
+    <span><i style="background:linear-gradient(90deg,#3c5f8a,#7f6fc0)"></i>几赫兹</span>
+    <span><i style="background:linear-gradient(90deg,#c0607f,#e8903f)"></i>几十赫兹</span>
+    <span><i style="background:linear-gradient(90deg,#f5c257,#fff3c4)"></i>上百赫兹</span>
+    <span class="muted">拖动旋转，滚轮缩放</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px" id="res" hidden>
+    <div>
+      <h3 style="margin-top:0">它要做什么</h3>
+      <p class="tiny muted" style="margin:-4px 0 8px">果蝇脑子一共只有 1,299 个下行神经元和 110 个运动神经元，身子的动作全由它们发出。这里按平均发放率排。</p>
+      <table class="tt" id="out"></table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">响得最厉害的类型</h3>
+      <p class="tiny muted" style="margin:-4px 0 8px">点一行，把这一类静默掉，再点一次火看看少了什么。</p>
+      <table class="tt" id="top"></table>
+    </div>
+  </div>
+</div>
+</div>
+
+<h2>怎么读</h2>
+<p>这个模型来自邱尚诚（Philip Shiu）等人 2024 年的工作。每个神经元是一个最简单的“漏积分发放”单元：输入攒到 7 毫伏就放一个脉冲，然后归零、不应 2.2 毫秒；每个突触的分量就是两个细胞之间的突触数目，兴奋还是抑制由那个细胞的主要递质定（果蝇里乙酰胆碱是兴奋，GABA 和谷氨酸是抑制）。整个模型只有一个自由参数：一个突触值多少毫伏。他们把它定在 0.275 毫伏，让已知的几条回路的强弱对得上。</p>
+<p>模型里没有树突的形状，没有离子通道，没有可塑性，没有神经调质。它能对的事情很有限。但<mark>尝到糖，伸出口器的那根运动神经元就响；看见东西撞过来，那根巨纤维就响</mark>——这些是先把接线图量出来，再算出来的，不是调出来的。</p>
+<p class="small muted">我把这一页的算法对着原作者公开的结果逐个细胞核对过：同一组刺激、同样三十次，127,400 个神经元的发放率相关 0.9998，口器运动神经元 MN9 我这里 92.8 Hz，他们 93.3 Hz，差别只是随机数不同。核对的脚本在 <a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/blob/main/tools/README.md">tools/</a>。为了放得进网页，我只留了突触数 3 个以上的连接（占全部突触的 76%，4,916,231 条）：和全部连接相比，发放率相关 0.998。</p>
+
+<div class="note">这是一只特定的果蝇，死了，切成片拍下来的。它的接线是真的，它的动态是猜的。真果蝇的神经元会适应、会受神经调质调节、同一根轴突在不同地方放出不同的递质，这些这里都没有。看这一页，是看“光凭接线能推出多少”，不是看一只活果蝇。</div>
+</div>
+
+<footer><div class="wrap wide">
+<p>接线与标注：FlyWire 全脑连接组（Dorkenwald 等 2024，Schlegel 等 2024），CC BY 4.0。模型：Shiu 等 2024，Nature。详见<a href="guanyu.html">关于</a>页。</p>
+</div></footer>
+
+<script src="assets/sim-wasm.js"></script>
+<script src="assets/d-guoying.js"></script>
+<script src="assets/gl-brain.js"></script>
+<script src="assets/guoying.js"></script>
+</body>
+</html>

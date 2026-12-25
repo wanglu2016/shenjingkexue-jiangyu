@@ -1,0 +1,10 @@
+/* Noto Serif SC / Noto Sans SC 的子集，只含本站用到的 1,850 个字符。
+   SIL Open Font License 1.1，见同目录 OFL.txt。不从 Google Fonts 加载。 */
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400;font-display:swap;
+  src:url("serif-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:500 700;font-display:swap;
+  src:url("serif-600.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;
+  src:url("sans-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:500 700;font-display:swap;
+  src:url("sans-500.woff2") format("woff2")}

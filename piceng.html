@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人脑皮层 · 神经科学疆域图</title>
+<meta name="description" content="四十二张人脑皮层的真图：髓鞘、细胞层次、十九种受体的密度、从猴到人的扩张、十二种病里皮层薄了多少。任选两张叠起来，当场算相关，并用一万次旋转检验看它站不站得住。">
+<meta property="og:title" content="人脑皮层：四十二张图，任选两张对照">
+<meta property="og:description" content="髓鞘、受体、进化、疾病。当场算相关，一万次旋转检验。">
+<meta property="og:image" content="https://wanglu2016.github.io/shenjingkexue-jiangyu/assets/preview-piceng.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 16px}
+@media(max-width:760px){.pick{grid-template-columns:1fr}}
+.pk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pk.a{border-left:3px solid var(--cyan)}.pk.b{border-left:3px solid var(--rose)}
+.pk select{width:100%;margin-bottom:8px}
+.pk .nm{font-family:"Noto Serif SC",serif;font-size:17px;margin-bottom:3px}
+.pk .de{color:var(--dim);font-size:13.5px;line-height:1.65}
+.pk .sr{color:var(--dim2);font-size:12px;margin-top:6px}
+#surf{width:100%;display:block;background:#0a0d13;border:1px solid var(--line);border-radius:10px}
+.cbar{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--dim2);margin-top:7px}
+.cbar i{flex:1;height:9px;border-radius:3px;max-width:200px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.stat{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:26px;align-items:start}
+@media(max-width:860px){.stat{grid-template-columns:1fr}}
+#sc{width:100%;height:auto;background:#0a0d13;border:1px solid var(--line);border-radius:10px;display:block}
+.rr{font-family:"Noto Serif SC",serif;font-size:34px;color:var(--gold2);line-height:1.15}
+.rl{color:var(--dim);font-size:13px}
+#rank td:first-child{width:60%}
+#rank tr{cursor:pointer}#rank tr:hover td{background:rgba(216,166,87,.07)}
+.gb{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.gb button{background:none;border:1px solid var(--line);border-radius:16px;padding:2px 10px;color:var(--dim);
+  cursor:pointer;font:inherit;font-size:12.5px}
+.gb button.on{background:var(--line2);color:var(--ink)}
+</style>
+</head>
+<body>
+<script src="assets/nav.js"></script>
+<div class="wrap wide">
+<header class="pg">
+  <div class="kicker">Cortical maps</div>
+  <h1>人脑皮层</h1>
+  <p class="lead">人的大脑皮层，摊开约有四张 A4 纸大，两三毫米厚。它不是一块匀质的东西：这里厚那里薄，这里裹满髓鞘那里几乎没有，这里挤满某一种受体那里一个也没有。下面是四十二张真图，都摊在同一张皮层上。任选两张，看它们像不像。</p>
+</header>
+
+<div class="pick">
+  <div class="pk a">
+    <div class="gb" data-for="A"></div>
+    <select id="selA"></select>
+    <div class="nm" id="nmA"></div><div class="de" id="deA"></div><div class="sr" id="srA"></div>
+  </div>
+  <div class="pk b">
+    <div class="gb" data-for="B"></div>
+    <select id="selB"></select>
+    <div class="nm" id="nmB"></div><div class="de" id="deB"></div><div class="sr" id="srB"></div>
+  </div>
+</div>
+
+<canvas id="surf"></canvas>
+<div class="tools">
+  <span class="small muted">曲面</span>
+  <button class="btn on" data-s="0">充气</button>
+  <button class="btn" data-s="1">原样</button>
+  <button class="btn" data-s="2">摊平</button>
+  <span style="flex:1"></span>
+  <span class="small muted" id="hint">上一组是第一张图，下一组是第二张。每组四面：左半球外侧、左半球内侧、右半球内侧、右半球外侧。</span>
+</div>
+
+<div class="stat">
+  <div>
+    <div class="rr" id="rv">—</div>
+    <div class="rl" id="rl"></div>
+    <canvas id="sc" width="640" height="640" style="margin-top:14px"></canvas>
+    <p class="tiny muted" style="margin-top:8px">一个点是一块脑区（Desikan–Killiany 分区，左右共 68 块）。两张图都先各自标准化。</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">和第一张图最像、最反的</h3>
+    <p class="tiny muted" style="margin:-4px 0 10px">点一行，把它放到第二张图上。p 值来自一万次球面旋转：把一张图在球面上随机转一下，再算相关，看有多少次能转出这么大的相关。<mark>不做这一步，皮层上任何两张平滑的图都会显得很像。</mark></p>
+    <table id="rank"></table>
+  </div>
+</div>
+
+<h2>这些图是怎么来的</h2>
+<p>这四十二张图不是一个实验做出来的。有的来自几百人的核磁共振（髓鞘、厚度、血流），有的来自一个人的脑子切成七千多片染色拍照（细胞层次），有的来自六个捐献者的脑组织测基因（基因表达），十九张受体图来自一千二百多人次的 PET 扫描，十二张病的图来自 ENIGMA 联盟几万人的荟萃分析。我把它们全都重采样到同一张标准皮层（fsaverage5，左右各 10,242 个顶点）上，再按同一套分区取平均，这样才能两两相比。</p>
+<p>两张皮层图算相关，有个人人都会踩的坑：皮层上的量大多是平滑的、有大尺度梯度的，<mark>随便两张图算出来的相关都不小</mark>。标准的补救办法是“旋转检验”（spin test）：把其中一张图在球面上随机转一个角度，再算一次相关，转一万次，看真实的相关排在这一万次的什么位置。这一页上每个 p 值都是这么来的，转了 10,000 次，左右半球各自旋转、分开配对。</p>
+<p class="small muted">相关是相关，不是因果，更不是“这种受体导致这种病”。皮层上同一个大尺度梯度可以同时解释很多张图：感觉区在一头，联想区在另一头。看见一个大相关，先想想是不是又看见了那条梯度。<a href="shu.html">数</a>那一页里有一节专讲这件事。</p>
+</div>
+
+<footer><div class="wrap wide">
+<p>数据：人类连接组计划、BigBrain、艾伦人脑图谱、费城神经发育队列（经 Sydnor 等 2021 整理）；受体 PET 来自 Hansen 等 2022；疾病来自 ENIGMA 联盟。全部按原作者的许可使用，逐项列在<a href="guanyu.html">关于</a>页。</p>
+</div></footer>
+
+<script src="assets/d-piceng.js"></script>
+<script src="assets/gl-surf.js"></script>
+<script src="assets/piceng.js"></script>
+</body>
+</html>

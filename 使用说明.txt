@@ -1,0 +1,18 @@
+神经科学疆域图 —— 离线版
+
+双击 index.html 就能用，不需要联网，不需要装任何东西。
+
+五页：
+  index.html    疆域：402 个发现摆在「空间量级 × 时间量级」的一张图上
+  guoying.html  果蝇全脑：13 万 8 千个神经元在你的机器上现场点火
+  piceng.html   人脑皮层：42 张真图，任选两张算相关
+  dianji.html   电极下：四个经典实验的方程
+  shu.html      数：从数据里算出来的五件事
+  guanyu.html   关于：数据出处与许可
+
+要能用 WebGL 和 DecompressionStream 的浏览器（2023 年以后的
+Chrome、Edge、Safari、Firefox 都行）。Safari 从本地文件打开时
+若有问题，改用 Chrome 或 Edge。
+
+在线版：https://wanglu2016.github.io/shenjingkexue-jiangyu/
+源码与数据：https://github.com/wanglu2016/shenjingkexue-jiangyu

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电极下 · 神经科学疆域图</title>
+<meta name="description" content="四个经典实验，自己动手做一遍：霍奇金-赫胥黎方程算出来的动作电位、猫视皮层的方位细胞、老鼠的网格细胞、多巴胺的预期误差。都是真方程，在浏览器里现算。">
+<meta property="og:title" content="电极下：四个经典实验，自己做一遍">
+<meta property="og:description" content="动作电位、方位细胞、网格细胞、多巴胺。真方程，现算。">
+<meta property="og:image" content="https://wanglu2016.github.io/shenjingkexue-jiangyu/assets/preview-dianji.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.lab{margin:46px 0 0;border-top:1px solid var(--line);padding-top:30px}
+.lab h2{margin-top:0}
+.lab .yr{color:var(--dim2);font-size:13px;letter-spacing:.08em;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:1fr}}
+.cvbox{background:#070a10;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.cvbox canvas{width:100%;display:block}
+.ctl label{display:block;font-size:12.5px;color:var(--dim2);margin:12px 0 2px}
+.ctl label b{color:var(--gold2);font-weight:500;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%}
+.ctl .btn{margin-top:12px;width:100%}
+.read{margin-top:12px;font-size:13px;color:var(--dim);line-height:1.8}
+.read b{color:var(--gold2);font-variant-numeric:tabular-nums;font-weight:500}
+.hint{font-size:13px;color:var(--dim2);margin-top:10px}
+</style>
+</head>
+<body>
+<script src="assets/nav.js"></script>
+<div class="wrap wide">
+<header class="pg">
+  <div class="kicker">Classic experiments, run live</div>
+  <h1>电极下</h1>
+  <p class="lead">四个实验，原来要一间实验室、一只动物和几年功夫。这里把它们的方程照原样写出来，在你的浏览器里现算。不是动画，是解方程：把参数拖一拖，看它怎么变。</p>
+</header>
+
+<section class="lab">
+  <div class="yr">1952 · 霍奇金与赫胥黎 · 乌贼的巨轴突</div>
+  <h2>一个脉冲是怎么起来的</h2>
+  <p>他们用手摇计算机摇了三个星期，解出下面这组方程，算出来的脉冲和实际录到的一模一样。方程里有三个“门”：钠的 m 开得快、h 关得慢，钾的 n 不紧不慢。下面是同一组方程，用你的机器每步 0.01 毫秒积出来。</p>
+  <div class="row">
+    <div class="cvbox"><canvas id="hh" width="1000" height="440"></canvas></div>
+    <div class="ctl">
+      <label>注入电流 <b id="hhIv">10</b> µA/cm²</label>
+      <input type="range" id="hhI" min="0" max="40" step="0.5" value="10">
+      <label>温度 <b id="hhTv">6.3</b> ℃</label>
+      <input type="range" id="hhT" min="6.3" max="25" step="0.1" value="6.3">
+      <label>钠通道还剩 <b id="hhNav">100</b>%（河豚毒素堵掉一些）</label>
+      <input type="range" id="hhNa" min="0" max="100" step="1" value="100">
+      <div class="read" id="hhR"></div>
+      <p class="hint">电流调到 6 µA 以下，膜只是鼓起来一点，不发放——这就是阈值。调到 20 以上，它连着发放，频率随电流升高。把钠通道堵到三成以下，脉冲就没了。温度升高，脉冲变窄变快：这是方程里的 Q₁₀ = 3。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lab">
+  <div class="yr">1953、1959 · 库夫勒；休伯尔与威泽尔 · 猫</div>
+  <h2>一个细胞眼里的世界</h2>
+  <p>拿一个光点在视野里移动。视网膜的细胞喜欢“中间亮、四周暗”，它报的不是亮度，是差别；到了视皮层，细胞改喜欢有方向的一道边。1958 年那个晚上，休伯尔和威泽尔怎么照亮点都不成，换玻片时玻片的边扫过屏幕，细胞忽然像机关枪一样响起来。</p>
+  <div class="row">
+    <div class="cvbox"><canvas id="rf" width="1000" height="340"></canvas></div>
+    <div class="ctl">
+      <label>刺激</label>
+      <div style="display:flex;gap:6px"><button class="btn on" id="rfS0" style="flex:1;margin:0">光点</button><button class="btn" id="rfS1" style="flex:1;margin:0">一道边</button></div>
+      <label>边的方向 <b id="rfAv">0</b>°</label>
+      <input type="range" id="rfA" min="0" max="179" step="1" value="0">
+      <label>大小 <b id="rfRv">26</b> 像素</label>
+      <input type="range" id="rfR" min="6" max="90" step="1" value="26">
+      <button class="btn" id="rfSnd">🔊 听它放电</button>
+      <div class="read" id="rfR2"></div>
+      <p class="hint">在左边的屏幕上移动鼠标（或手指）。上面两格是两个细胞的感受野：一个是视网膜的中心-周边，一个是视皮层的方位细胞。把光点放大到盖住整个感受野，视网膜细胞反而不响了——它要的是差别，不是光。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lab">
+  <div class="yr">1971、2005 · 奥基夫；莫泽夫妇 · 大鼠</div>
+  <h2>脑子里的地图</h2>
+  <p>老鼠在屋里走，海马里的某个细胞只在某一角响，这是位置细胞。再往里一层，内嗅皮层的细胞每隔一段就响一次，连起来是一张整整齐齐的六角格——网格细胞。下面用鼠标（或手指）在屋里走，看三种细胞各自点在哪里。</p>
+  <div class="row">
+    <div class="cvbox"><canvas id="gd" width="1000" height="420"></canvas></div>
+    <div class="ctl">
+      <label>网格的间距 <b id="gdSv">46</b></label>
+      <input type="range" id="gdS" min="22" max="100" step="1" value="46">
+      <label>网格转过的角度 <b id="gdAv">12</b>°</label>
+      <input type="range" id="gdA" min="0" max="59" step="1" value="12">
+      <button class="btn" id="gdC">擦掉走过的路</button>
+      <button class="btn" id="gdAuto">让它自己走</button>
+      <div class="read" id="gdR"></div>
+      <p class="hint">改间距和角度，就是换一个网格细胞。真老鼠脑子里，同一小块内嗅皮层的细胞共用一个间距和角度，只是格子的位置错开；越往腹侧，间距越大，一级一级按约 1.42 倍递增。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lab">
+  <div class="yr">1997 · 舒尔茨、达扬与蒙塔古 · 猕猴</div>
+  <h2>多巴胺报的是意外</h2>
+  <p>猴子先听一声提示，两秒后得到一滴果汁。头几次，多巴胺细胞在果汁来的时候响。练熟以后，<mark>它改在提示音响的时候响，果汁来时反而不响了</mark>。如果提示过后果汁没来，它在该来的那一刻往下一凹。这正好是强化学习里“时间差分误差”的样子——一个 1988 年提出的算法，九年后在猴脑里被看见。</p>
+  <div class="row">
+    <div class="cvbox"><canvas id="td" width="1000" height="420"></canvas></div>
+    <div class="ctl">
+      <label>学得多快 α = <b id="tdAv">0.25</b></label>
+      <input type="range" id="tdA" min="5" max="60" step="1" value="25">
+      <label>记性有多长 λ = <b id="tdLv">0.90</b></label>
+      <input type="range" id="tdL" min="0" max="95" step="5" value="90">
+      <button class="btn main" id="tdGo">练一次</button>
+      <button class="btn" id="tdGo10">连练十次</button>
+      <button class="btn" id="tdGo50">连练五十次</button>
+      <button class="btn" id="tdSkip">这次不给果汁</button>
+      <button class="btn" id="tdReset">从头来</button>
+      <div class="read" id="tdR"></div>
+      <p class="hint">红线是多巴胺（δ），蓝线是它学到的“接下来还能拿到多少”（V）。练到后来，δ 的峰从果汁挪到提示音上；临时不给果汁，δ 在该来的那一刻变成负的。<br><br>λ 是“资格迹”：刚才待过的状态还记着多少。λ = 0.9 时二十来次就学会；把 λ 拉到 0，每练一次只能往前推一格，要一百多次——真猴子学这一手，也差不多要这么久。</p>
+    </div>
+  </div>
+</section>
+
+<div class="note" style="margin-top:40px">这四个都是方程，不是录像。动作电位是 1952 年那组原方程（含 Q₁₀ = 3 的温度项）；感受野用的是高斯之差和 Gabor 两个标准模型；网格细胞用三个相隔 60° 的余弦波相加，这是这类模型里最常用的写法；多巴胺那一段是带资格迹的时间差分学习（TD(λ)），状态按时间分格。真细胞比这些复杂，但这些式子抓住的，正是当年那几个实验看见的东西。</div>
+</div>
+
+<footer><div class="wrap wide"><p>这几个模型的代码都在 <a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/blob/main/assets/dianji.js">assets/dianji.js</a> 里，几十行，可以直接读。</p></div></footer>
+<script src="assets/dianji.js"></script>
+</body>
+</html>

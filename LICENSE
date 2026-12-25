@@ -1,0 +1,51 @@
+这个仓库里的东西按来源分别授权。
+
+一、王璐自己写的部分
+   —— data/faxian/ 下的四百零二条发现底本、data/tuceng.txt、data/guoying-ciku.txt、
+      data/guoying-ciji.json，以及各 HTML 页面上的文字
+   按 Creative Commons Attribution 4.0 International (CC BY 4.0) 提供。
+   https://creativecommons.org/licenses/by/4.0/
+
+二、代码
+   —— tools/ 下的全部脚本、tools/sim.c、assets/*.js 里的程序部分、
+      assets/base.css、各 .html 文件的标记与脚本
+   按 MIT License 提供：
+
+   Copyright (c) 2026 wanglu2016
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+三、从别人的数据派生出来的文件，按上游许可
+   assets/d-guoying.js、assets/d-guoying-xian.js、data/guoying-leixing.csv
+     派生自 FlyWire 全脑连接组（v783）与 flywire_annotations。
+     上游许可：CC BY-NC 4.0（非商业）。本仓库中这几个文件同样限于非商业使用。
+     引用：Dorkenwald 等 Nature 634:124 (2024)；Schlegel 等 Nature 634:139 (2024)；
+          Matsliah 等 Nature 634:166 (2024)；Zheng、Lauritzen 等 Cell 174:730 (2018)。
+
+   assets/d-piceng.js、data/piceng-xiangguan.csv
+     其中的受体图层派生自 Hansen 等 (2022) 的 PET 图集。
+     上游许可：CC BY-NC-SA 4.0。按该许可，本仓库中这两个文件以
+     CC BY-NC-SA 4.0 提供。
+     其余图层派生自 Sydnor 等 (2021) 整理的皮层图与 ENIGMA Toolbox（BSD-3），
+     引用见 guanyu.html 的表。
+     曲面来自 FreeSurfer fsaverage5，按 FreeSurfer 许可。
+
+四、字体
+   assets/fonts/ 下的 woff2 是 Noto Serif SC 与 Noto Sans SC 的子集，
+   按 SIL Open Font License 1.1 提供，见 assets/fonts/OFL.txt。

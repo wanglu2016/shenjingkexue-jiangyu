@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于 · 神经科学疆域图</title>
+<meta name="description" content="这个站是怎么做的、数据从哪来、按什么许可使用，以及它哪里靠不住。">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+table.src td,table.src th{vertical-align:top;font-size:13.5px;line-height:1.65}
+table.src td:first-child{white-space:nowrap;color:var(--gold2)}
+h3{color:var(--ink)}
+</style>
+</head>
+<body>
+<script src="assets/nav.js"></script>
+<div class="wrap">
+<header class="pg">
+  <div class="kicker">About</div>
+  <h1>关于</h1>
+  <p class="lead">这一站想说明一件事：神经科学不是一条从简到繁的直线，它是一片有疆界的地方。有的角落挤满了人，有的角落几乎没人去过；有的问题一百年前就问了，现在还在问。</p>
+</header>
+
+<h2>五页各是什么</h2>
+<p><b>疆域</b>：四百零二个发现，不按年代排，按它管的事有多大、持续多久，摆在一张图上，再把“从谁来”连成线。量级和分量都是我定的，不是测出来的常数。</p>
+<p><b>果蝇全脑</b>：FlyWire 的真实接线图，139,255 个神经元里的 138,639 个、490 万条连接，载进浏览器，用 WebAssembly 现场跑 Shiu 等 2024 的漏积分发放模型。我把这个实现对着原作者公开的结果逐细胞核对过（相关 0.9998）。</p>
+<p><b>人脑皮层</b>：四十二张图摊在同一张标准皮层上，任选两张算相关，并做一万次球面旋转检验。</p>
+<p><b>电极下</b>：四个经典实验的方程，在浏览器里解。霍奇金-赫胥黎用的是 1952 年那组原方程。</p>
+<p><b>数</b>：五件从上面这些数据里算出来的事，算法在 tools/shu.py。</p>
+
+<h2>哪里靠不住</h2>
+<p><b>疆域图上的坐标是估的。</b>“动作电位是毫秒级”“关键期是几个月”这类判断，我按每条发现讲的那件事定了一个数量级。换一个人来定，图会不一样。圆点大小代表的“分量”更是主观的。这张图是用来看格局的，不是用来引用的。</p>
+<p><b>四百零二条不是一份客观的清单。</b>我按自己读到的、认为要紧的挑。英语世界的工作占压倒多数，这既反映了这门学科的实情，也反映了我能读到什么。漏掉的一定比收进来的多。</p>
+<p><b>果蝇模型只有接线是真的。</b>它的动态是最简单的一种假设：没有适应，没有神经调质，没有可塑性，没有树突的形状。把刺激调大一点，整个触角叶会烧成一片——真果蝇不会这样。这一页的意思是看“光凭接线能推出多少”，答案是：比想象的多，但远不是全部。</p>
+<p><b>皮层那四十二张图来自不同的人、不同的仪器。</b>把它们摊在同一张标准皮层上，本身就引入误差。相关是相关，不是因果。</p>
+<p><b>错了请告诉我。</b>在 <a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/issues">GitHub 上开个 issue</a>，或者直接改了提 PR——每条发现都是 data/faxian/ 里的一行纯文本。</p>
+
+<h2>数据从哪来，按什么许可</h2>
+<table class="src">
+<tr><th>数据</th><th>来源与引用</th><th>许可</th></tr>
+<tr><td>果蝇接线图</td><td>FlyWire 全脑连接组，v783。Dorkenwald 等，<i>Nature</i> 634:124 (2024)；Schlegel 等，<i>Nature</i> 634:139 (2024)；Matsliah 等，<i>Nature</i> 634:166 (2024)。底层电镜图像：Zheng、Lauritzen 等，<i>Cell</i> 174:730 (2018)。</td><td>CC BY-NC 4.0</td></tr>
+<tr><td>果蝇模型</td><td>Shiu、Sterne、Spiller 等，<i>Nature</i> 634:210 (2024)。原作者的代码在 <a href="https://github.com/philshiu/Drosophila_brain_model">philshiu/Drosophila_brain_model</a>（MIT）。本站的 C/WebAssembly 实现是重写的，方程照搬。</td><td>MIT（原代码）</td></tr>
+<tr><td>皮层髓鞘、厚度、血流、生长、基因、梯度、长轴</td><td>Sydnor 等，<i>Neuron</i> 109:2820 (2021) 整理的十张图，经 <a href="https://github.com/PennLINC/S-A_ArchetypalAxis">PennLINC/S-A_ArchetypalAxis</a>。原始来源：人类连接组计划、BigBrain（Amunts 等 2013；Paquola 等 2019）、艾伦人脑图谱（Hawrylycz 等 2012）、费城神经发育队列、Neurosynth（Yarkoni 等 2011）、Hill 等 2010、Reardon 等 2018、Margulies 等 2016、Vaishnavi 等 2010。</td><td>按各原作者的条件；引用 Sydnor 等 2021</td></tr>
+<tr><td>十九张受体 PET 图</td><td>Hansen 等，<i>Nature Neuroscience</i> 25:1569 (2022)，经 <a href="https://github.com/netneurolab/hansen_receptors">netneurolab/hansen_receptors</a>。共 1,238 人次扫描，每一张的人数标在图上。</td><td><b>CC BY-NC-SA 4.0</b></td></tr>
+<tr><td>十二张疾病皮层图</td><td>ENIGMA 联盟各工作组的荟萃分析，经 <a href="https://github.com/MICA-MNI/ENIGMA">ENIGMA Toolbox</a>（BSD-3）。每一张的原始论文写在图的说明里。</td><td>BSD-3（工具箱）；数据引用各原论文</td></tr>
+<tr><td>标准皮层曲面</td><td>FreeSurfer fsaverage5，经 nilearn 分发。</td><td>FreeSurfer 许可</td></tr>
+</table>
+<p class="small muted" style="margin-top:14px">受体那一组是 CC BY-NC-SA 4.0：按该许可，本站从它派生出来的那部分数据（<code>assets/d-piceng.js</code> 里的受体图层、<code>data/piceng-xiangguan.csv</code> 里涉及受体的行）同样以 CC BY-NC-SA 4.0 提供。果蝇那一组是 CC BY-NC 4.0，派生数据同样限于非商业使用。本站不作商业用途。</p>
+
+<h2>这个仓库里有什么</h2>
+<p>我自己写的部分——四百零二条发现的底本（<code>data/faxian/</code>）、图层说明（<code>data/tuceng.txt</code>）、页面上的文字——按 CC BY 4.0 提供；代码（<code>tools/</code>、<code>assets/*.js</code>、HTML 与 CSS）按 MIT 提供。上表里的派生数据各按其上游许可。</p>
+<p>所有把原始数据变成网页里那几个文件的脚本都在 <code>tools/</code>，每个脚本开头写了输入从哪来、怎么跑。想自己复算，照 <a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/blob/main/tools/README.md">tools/README.md</a> 走一遍就行。</p>
+
+<h2>技术</h2>
+<p>没有框架，没有打包工具，没有外部 CDN。全站是几个 HTML 文件加几个 .js 数据文件。果蝇的模拟器是 2.7 KB 的 WebAssembly，用 clang 直接编到 wasm32，不带 libc。三维画面用原生 WebGL，疆域图和电极下的几张图用 Canvas 2D。字体是按页面实际用到的字裁过的 Noto Serif/Sans SC 子集，不从 Google Fonts 加载。</p>
+<p>整站可以离线使用：<a href="https://github.com/wanglu2016/shenjingkexue-jiangyu/raw/main/download/shenjingkexue-jiangyu-site.zip">下载离线包</a>，解压后双击 index.html。</p>
+
+<h2>同一系列</h2>
+<p>这是“疆域图”系列之一。其余各册在 <a href="https://github.com/wanglu2016">github.com/wanglu2016</a>。</p>
+</div>
+<footer><div class="wrap"><p>做于 2026 年 12 月。<a href="https://github.com/wanglu2016/shenjingkexue-jiangyu">源码与数据</a></p></div></footer>
+</body>
+</html>
