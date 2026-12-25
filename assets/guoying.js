@@ -23,7 +23,7 @@ function sizeGL(){ var w=cv.parentNode.clientWidth, h=Math.max(300,Math.min(Math
 function boot(){
   brain=window.GLBrain(cv,pos,N);
   if(!brain){ E('load').innerHTML='<p class="muted">你的浏览器没有 WebGL，画不出这个脑子。接线模拟还是能跑，但看不到图。</p>'; return; }
-  sizeGL(); brain.draw(); hudText();
+  sizeGL(); brain.draw(); hudText(); showStim();
   var down=null;
   cv.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];cv.classList.add('drag');cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',function(e){ if(!down)return;
@@ -38,6 +38,14 @@ function boot(){
     var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
     brain.zoomBy(d/tp); tp=d; brain.draw();} },{passive:false});
   window.addEventListener('resize',sizeGL);
+}
+// 还没点火时，先把这一组刺激的细胞标出来
+function showStim(){
+  if(!brain||!cur) return;
+  var A=brain.act; for(var i=0;i<N;i++) A[i]=0;
+  for(var k=0;k<cur.i.length;k++) A[cur.i[k]]=0.93;
+  brain.dim=1.9; brain.upload(); brain.draw();
+  hudText(wired?'黄点是这一组刺激进来的 <b>'+cur.n+'</b> 个感觉神经元':'');
 }
 function hudText(extra){
   hud.innerHTML='果蝇全脑　<b>'+N.toLocaleString()+'</b> 个神经元'+
@@ -84,7 +92,7 @@ function buildWire(){
     W.set_const(am,em,bm,7,0.275,68.75,18,22);
     wired=true; window.GYW=null;
     E('load').hidden=true; E('go').disabled=false; E('go').textContent='点火';
-    hudText(); sizeGL();
+    sizeGL(); showStim();
   }).catch(function(err){ E('dlmsg').textContent='出错了：'+err.message; E('dl').disabled=false; });
 }
 
@@ -95,7 +103,8 @@ G.stim.forEach(function(s,i){ var b=document.createElement('button'); b.textCont
   b.onclick=function(){ cur=s; prev=null; Array.prototype.forEach.call(sb.children,function(x){x.classList.remove('on')});
     b.classList.add('on'); E('rate').value=s.hz; E('rv').textContent=s.hz;
     E('say').innerHTML=s.d+(s.say?' <span style="color:var(--gold2)">'+s.say+'</span>':'')+
-      '<br><span class="tiny" style="color:var(--dim2)">给这 '+s.n+' 个感觉神经元同时下随机脉冲。</span>'; };
+      '<br><span class="tiny" style="color:var(--dim2)">给这 '+s.n+' 个感觉神经元同时下随机脉冲。</span>';
+    showStim(); };
   sb.appendChild(b); if(i===0) setTimeout(function(){b.click()},0); });
 E('rate').oninput=function(){E('rv').textContent=this.value};
 E('dur').oninput=function(){E('tv').textContent=this.value};
@@ -121,6 +130,7 @@ function run(){
   var nsil=0;
   for(var k in sil){ var t=+k; for(var j=0;j<N;j++) if(T.ct[j]===t){ fl[j]|=2; nsil++; } }
   W.begin(1234567,cur.i.length,rate*0.0001);
+  brain&&(brain.dim=0.8);
   var done=0, t0=performance.now(), CH=250, last=new Uint32Array(N), A=brain?brain.act:new Float32Array(N);
   E('res').hidden=false;
   function tick(){

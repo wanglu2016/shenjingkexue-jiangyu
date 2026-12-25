@@ -6,13 +6,13 @@ window.GLBrain=function(canvas,pos,n){
   var VS=
    'attribute vec3 p;attribute float a;uniform mat4 M;uniform float ps,fade;varying float v;'+
    'void main(){vec4 q=M*vec4(p,1.0);gl_Position=q;v=a;'+
-   'gl_PointSize=ps*(a>0.004?1.9:0.95)/max(0.35,q.w);}';
+   'gl_PointSize=ps*(a>0.004?2.3:0.95)/max(0.35,q.w);}';
   var FS=
    'precision mediump float;varying float v;uniform float dim;'+
    'void main(){vec2 d=gl_PointCoord-0.5;float r=dot(d,d);if(r>0.25)discard;'+
    'float e=1.0-r*3.0;'+
    'vec3 c;'+
-   'if(v<=0.0){c=vec3(0.043,0.060,0.094)*dim;}'+
+   'if(v<=0.0){c=vec3(0.062,0.082,0.124)*dim;}'+
    'else{float t=clamp(v,0.0,1.0);'+
    ' vec3 c1=vec3(0.235,0.372,0.541),c2=vec3(0.498,0.435,0.753),c3=vec3(0.753,0.376,0.498),'+
    '      c4=vec3(0.909,0.564,0.247),c5=vec3(1.0,0.953,0.769);'+
